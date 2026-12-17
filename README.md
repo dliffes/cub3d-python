@@ -69,4 +69,10 @@ pytest -q
 mypy --strict cub3d main.py
 ruff check . && ruff format --check .
 ```
+## Производительность
+| Сцена | Разрешение | Время кадра | FPS | Машина и окружение |
+|maps/maze.cub|960×600|19.26 ms|51.9|11th Gen Intel(R) Core(TM) i3-1115G4 @ 3.000GHz Майкрософт Windows 10 Pro Python 3.12.10|
 
+## Автор
+- **ФИО:Магаляс Ярослав Максимович** 
+- **Группа:24ИТ-МО(б/о)ИСБД-1** 
