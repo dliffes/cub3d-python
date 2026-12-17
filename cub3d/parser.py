@@ -52,9 +52,7 @@ def resolve_texture_path(raw_path: str, scene_dir: Path, line_no: int, col_no: i
     if candidate_scene.is_file():
         return candidate_scene.resolve()
 
-    raise SceneFormatError(
-        f"строка {line_no}, колонка {col_no}: текстура не найдена: {cleaned}"
-    )
+    raise SceneFormatError(f"строка {line_no}, колонка {col_no}: текстура не найдена: {cleaned}")
 
 
 def parse_rgb(raw_value: str, line_no: int, col_no: int) -> RGB:
@@ -151,8 +149,7 @@ def parse_scene(scene_path: str | Path) -> SceneConfig:
                     and ident not in colors
                 ):
                     raise SceneFormatError(
-                        f"строка {line_idx}, "
-                        f"колонка 1: лишний элемент '{ident}'"
+                        f"строка {line_idx}, колонка 1: лишний элемент '{ident}'"
                     )
                 if ident in textures or ident in colors:
                     raise SceneFormatError(
@@ -189,9 +186,7 @@ def parse_scene(scene_path: str | Path) -> SceneConfig:
                 ended_map_trailing_blank = True
                 continue
             if ended_map_trailing_blank:
-                raise SceneFormatError(
-                    f"строка {line_idx}, колонка 1: пустая строка внутри карты"
-                )
+                raise SceneFormatError(f"строка {line_idx}, колонка 1: пустая строка внутри карты")
             for col_idx, ch in enumerate(line, start=1):
                 if ch not in MAP_CHARS:
                     raise SceneFormatError(
@@ -203,7 +198,7 @@ def parse_scene(scene_path: str | Path) -> SceneConfig:
         missing = [k for k in (*TEXTURE_KEYS, *COLOR_KEYS) if k not in textures and k not in colors]
         raise SceneFormatError(
             f"строка {max(1, len(raw_lines))},"
-             f" колонка 1: отсутствуют обязательные элементы: {', '.join(missing)}"
+            f" колонка 1: отсутствуют обязательные элементы: {', '.join(missing)}"
         )
 
     if not raw_map_lines or map_start_line is None:
