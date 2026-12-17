@@ -99,6 +99,7 @@ def test_diagonal_leak_raises_scene_format_error(tmp_path: Path) -> None:
     with pytest.raises(SceneFormatError, match="граничит с пустотой"):
         parse_scene(cub_file)
 
+
 @pytest.mark.parametrize(
     ("raw", "expected"),
     [
