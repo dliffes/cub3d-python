@@ -9,4 +9,4 @@ __pycache__/
 .idea/
 *.png
 !textures/*.png
-!docs/screenshot.pngx
+!docs/screenshot.png
